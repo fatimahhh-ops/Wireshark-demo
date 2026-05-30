@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureBank Login - Wireshark Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <div class="badge" id="protocol-badge">Loading...</div>
+    <h1>SecureBank Login</h1>
+    <p class="subtitle">Capture traffic in Wireshark — credentials appear only in the network capture (HTTP), not on the server console.</p>
+
+    <form id="login-form" method="POST" action="/login">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="demo.student" required autocomplete="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="SuperSecret123!" required autocomplete="current-password">
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <p class="hint">
+      Demo credentials: <strong>demo.student</strong> / <strong>SuperSecret123!</strong>
+    </p>
+    <p class="warning">⚠ Lab only — never use real passwords on HTTP.</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

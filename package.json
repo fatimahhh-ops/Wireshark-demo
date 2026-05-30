@@ -1,0 +1,23 @@
+{
+  "name": "http-https-wireshark-demo",
+  "version": "1.0.0",
+  "description": "Password exposure over HTTP vs HTTPS - Wireshark university demo",
+  "main": "server.js",
+  "scripts": {
+    "start:http": "node server.js --mode=http",
+    "start:https": "node server.js --mode=https",
+    "generate-cert": "node scripts/generate-cert.js",
+    "generate-cert:openssl": "powershell -ExecutionPolicy Bypass -File scripts/generate-cert.ps1"
+  },
+  "keywords": [
+    "wireshark",
+    "https",
+    "security",
+    "demo"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "selfsigned": "^2.4.1"
+  }
+}

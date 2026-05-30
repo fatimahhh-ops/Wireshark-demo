@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attacker View — Intercepted Traffic</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .panel { margin-top: 0.5rem; padding: 1rem; border-radius: 8px; font-family: Consolas, 'Courier New', monospace; font-size: 0.8rem; white-space: pre-wrap; word-break: break-all; }
+    .panel.http { background: #450a0a; border: 1px solid #b91c1c; color: #fecaca; }
+    .panel.https { background: #1e293b; border: 1px solid #475569; color: #94a3b8; }
+    h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+    .note { font-size: 0.85rem; color: #94a3b8; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main class="card" style="max-width: 720px;">
+    <h1>Fake Attacker View</h1>
+    <p class="subtitle">What an attacker on the same network might see after sniffing packets</p>
+
+    <h2>HTTP capture (readable)</h2>
+    <div class="panel http">POST /login HTTP/1.1
+Host: localhost:3000
+Content-Type: application/x-www-form-urlencoded
+
+username=demo.student&amp;password=SuperSecret123!</div>
+
+    <h2>HTTPS capture (encrypted)</h2>
+    <div class="panel https">TLSv1.3 Application Data
+17 03 03 00 45 a3 f2 8b 91 c4 7e 2d ...
+[Encrypted Application Data: 69 bytes]
+
+Username and password are NOT visible without breaking TLS.</div>
+
+    <p class="note">
+      In your live demo, replace these samples with real Wireshark screenshots:
+      Follow TCP Stream (HTTP) vs TLS Application Data (HTTPS).
+    </p>
+    <div class="links">
+      <a href="/">Back to login</a>
+    </div>
+  </main>
+</body>
+</html>
